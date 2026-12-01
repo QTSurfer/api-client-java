@@ -134,7 +134,7 @@ pluggable token stores so callers don't reinvent that plumbing.
 | `StrategyApi` | `compileStrategy(body)`, `validateStrategy(strategyId)`, `getStrategy(strategyId)`, `listStrategies(includeDeleted)`, `deleteStrategy(strategyId)`, `getStrategyCode(strategyId)` |
 | `BacktestingApi` | `prepareBacktest`, `getPrepareStatus`, `executeBacktest`, `cancelBacktest`, `getBacktestResult`, `executeSweep`, `getSweepResult`, `cancelSweep`, `getSweepSensitivity`, `getSweepRunEquityCurve` |
 | `DatasetApi` | `listDatasets(includeDeleted, collectionId)`, `moveDataset`, collection CRUD, `createDataset`, `getDataset`, `deleteDataset`, `openDatasetUpload`, `finalizeDatasetUpload`, `getDatasetUpload`, `importDataset`, `getDatasetImport` |
-| `LiveExecutionApi` | `startLive` (including optional paper trading and plain stream), `attachLiveSource`, `detachLiveSource`, `getLive`, `getLiveRun`, `listLive`, `listPublicLive`, `updateLive`, `updateLiveParams`, `rotateLiveStream`, `revokeLiveStream`, `sendLiveCommand`, `stopLive`, `getLiveRunSignals` (including `type` filtering), `getLiveRunPaper`, `getLiveRunPaperEquity` |
+| `LiveExecutionApi` | `startLive` (including optional paper trading and plain stream), `attachLiveSource`, `detachLiveSource`, `getLive`, `getLiveRun`, `listLive`, `listPublicLive`, `updateLive`, `updateLiveParams`, `rotateLiveStream`, `revokeLiveStream`, `sendLiveCommand`, `stopLive`, `getLiveRunSignals` (including `instrumentId`, `kind` and `order`), `listLiveRunDeliveries`, `listLiveRunInstruments`, `listLiveRunTrades`, `getLiveRunPaper`, `getLiveRunPaperEquity` |
 | `SignalChannelsApi` | Create and discover signal channels; publish notices; manage offers, codes and subscriptions; and inspect deliveries |
 
 `StrategyApi.listStrategies(true)` and `DatasetApi.listDatasets(true, null)` include deleted entries, marked by `deletedAt`; the default remains active entries only. Pass a collection ID in the second argument to filter by collection, or `"none"` for root datasets. `Account.maxSweepCartesian` reports the maximum Cartesian sweep grid size. `LiveRun.reason` explains why a run failed or stopped when the service provides a reason.
@@ -201,6 +201,12 @@ A compiled strategy starts directly in `LIVE` when an earlier run of the same co
 promoted and none of its runs was stopped for exceeding resource limits. Set
 `StartLiveRequest.sandbox(true)` to repeat the trial; this is useful when debugging because recent
 signal history is available over the sandbox WebSocket channel only.
+
+Use `getLiveRunWithHttpInfo(runId, null)` to read the run and its `ETag`. Send the same tag as the
+second parameter on the next call. The HTTP-info method exposes the header on 200, and the generated
+transport reports 304 as `ApiException` with code 304. The SDK's conditional read represents 304
+as a normal result. Signal pages may be short or empty with a continuation link. Use `order=desc`
+for newest-first reads without waiting, and pause between empty polling reads.
 
 All generated model types (`Exchange`, `InstrumentDetail`, `InstrumentListResponse`, `InstrumentCoverage`, `CoverageWindow`, `JobState`, `PrepareJobState`, `BacktestJobResult`, `ResultMap`, `ResponseError`, …) live under `com.qtsurfer.api.client.model`.
 

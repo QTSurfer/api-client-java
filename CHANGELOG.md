@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.32.0] — 2026-12-01
+
+### Added ✨
+
+- Adopt OpenAPI 0.128.81. Read paginated live-run deliveries, instruments and closed paper trades, plus
+  attachment transitions and notice data.
+- Pass a run's ETag as `ifNoneMatch` and use signal history's `instrumentId`, `kind` and `order` filters.
+  The generated client reports a bodyless 304 as an `ApiException` with code 304.
+- Expose the collection plan limit and strategy property type and built-in marker.
+
+### Changed 🔄
+
+- The generated `getLiveRun` and `getLiveRunSignals` signatures accept the new optional arguments.
+  Pass null for added parameters to use the previous behavior.
+
 ## [0.31.0] — 2026-11-25
 
 ### Added ✨
