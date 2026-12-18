@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.33.0] — 2026-12-18
+
+### Added ✨
+
+- Read exchange listings, halts, resumptions, and removals with `listExchangeListings`. The
+  response includes the plan's listing delay and visibility cutoff.
+- Inspect paper totals, per-instrument results, PnL intervals, accounts, and equity curves,
+  including grouped reads across your runs. Send the previous ETag for conditional paper reads.
+- Read or remove the recorded Lastra signal files of a live attachment.
+- Set an execution emulator and late attachment for a backtest or sweep. For sweeps, compare
+  parameter vectors across several offsets or read one offset's leaderboard and sensitivity.
+- Read trade-outcome KPIs and the reasons that the simulated venue refused an order.
+- Set a deduplication window on a signal subscription's run.
+
+### Changed 🔄
+
+- Adopt OpenAPI 0.128.99. Generated methods for sweep results and sensitivity accept an optional
+  offset. Several paper reads accept new filters or an optional ETag. Pass null for new arguments
+  when you want the default behavior.
+- Job identifiers include the execution engine version. For pool emulators, an omitted landing
+  now defaults to `nextClose` on backtests and sweeps.
+
+### Fixed 🐛
+
+- Decode both the single paper-equity curve and the multi-instrument curve response with the default JSON mapper.
+
 ## [0.32.0] — 2026-12-01
 
 ### Added ✨

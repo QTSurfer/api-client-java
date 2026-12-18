@@ -229,6 +229,7 @@ public class ApiClient {
     mapper.registerModule(new JsonNullableModule());
     {{/openApiNullable}}
     mapper.registerModule(new RFC3339JavaTimeModule());
+    PaperEquityResponseDeserializer.configure(mapper);
     return mapper;
 {{/useJackson3}}
 {{#useJackson3}}
