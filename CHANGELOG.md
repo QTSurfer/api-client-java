@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-12-19
+
+### Added ✨
+
+- Sweep a strategy over several of your datasets with `executeSweepGroup`, read the cross-dataset
+  leaderboard with `getSweepGroupResult` (each `byDataset` cell says whether the vector entered)
+  and stop it with `cancelSweepGroup`.
+- Pass `attachContext` to a backtest, sweep or sweep group: the strategy's attach receives it as it
+  receives a notice's data live.
+- Read `runInfo` on backtest, sweep, sweep-group and paper results: the engine versions that ran the
+  work, the API and contract versions, the emulator and the fees actually charged, the first data
+  point and a configuration fingerprint. Paper accounts carry `effective`.
+
+### Changed 🔄
+
+- Adopt OpenAPI 0.128.101. Sweep-group fields are never null: `winRate` and `profitRatio` are absent
+  when a vector has no entries.
+
 ## [0.33.0] — 2026-12-18
 
 ### Added ✨
