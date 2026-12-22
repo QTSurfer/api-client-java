@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.35.0] — 2026-12-22
+
+### Added ✨
+
+- Read plan limits with `AccountApi.listPlans`, including conditional requests through `If-None-Match`.
+- Check a prepared sweep with `BacktestingApi.validateSweep` before queuing it.
+- Read validation field paths, sweep outcome counts, live feed diagnostics and the funding currency.
+- Send notice data and attach context as text, numbers or booleans. Generated input maps use
+  `NoticeDataValue`; the response maps contain normalized text.
+
+### Changed 🔄
+
+- Adopt OpenAPI 0.128.104, including the paper pool emulator's `nextClose` default and gateway
+  rate-limit response headers.
+
 ## [0.34.0] — 2026-12-19
 
 ### Added ✨

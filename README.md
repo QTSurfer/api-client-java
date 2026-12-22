@@ -128,11 +128,11 @@ pluggable token stores so callers don't reinvent that plumbing.
 | API class | Methods |
 | --- | --- |
 | `AuthApi` | `authenticate()` — exchange API key for a short-lived JWT |
-| `AccountApi` | `getAccount()` — read account limits, including `maxSweepCartesian` and optional `apiKeyExpiresAt`; `getAccountUsage()` — read current usage |
+| `AccountApi` | `listPlans(ifNoneMatch)` — read public plan limits; `getAccount()` — read account limits, including `maxSweepCartesian` and optional `apiKeyExpiresAt`; `getAccountUsage()` — read current usage |
 | `ExchangeApi` | `listExchanges()`, `listInstruments(exchangeId)`, `listSegmentInstruments(exchangeId, segment)` |
 | `ExchangeBinaryDownloads` | `getTickersHour(...)`, `getKlinesHour(...)` — Lastra/Parquet streams (manual; see note below) |
 | `StrategyApi` | `compileStrategy(body)`, `validateStrategy(strategyId)`, `getStrategy(strategyId)`, `listStrategies(includeDeleted)`, `deleteStrategy(strategyId)`, `getStrategyCode(strategyId)` |
-| `BacktestingApi` | `prepareBacktest`, `getPrepareStatus`, `executeBacktest`, `cancelBacktest`, `getBacktestResult`, `executeSweep`, `getSweepResult`, `cancelSweep`, `getSweepSensitivity`, `getSweepRunEquityCurve`, `executeSweepGroup`, `getSweepGroupResult`, `cancelSweepGroup` |
+| `BacktestingApi` | `prepareBacktest`, `getPrepareStatus`, `executeBacktest`, `cancelBacktest`, `getBacktestResult`, `executeSweep`, `validateSweep`, `getSweepResult`, `cancelSweep`, `getSweepSensitivity`, `getSweepRunEquityCurve`, `executeSweepGroup`, `getSweepGroupResult`, `cancelSweepGroup` |
 | `DatasetApi` | `listDatasets(includeDeleted, collectionId)`, `moveDataset`, collection CRUD, `createDataset`, `getDataset`, `deleteDataset`, `openDatasetUpload`, `finalizeDatasetUpload`, `getDatasetUpload`, `importDataset`, `getDatasetImport` |
 | `LiveExecutionApi` | `startLive` (including optional paper trading and plain stream), `attachLiveSource`, `detachLiveSource`, `getLive`, `getLiveRun`, `listLive`, `listPublicLive`, `updateLive`, `updateLiveParams`, `rotateLiveStream`, `revokeLiveStream`, `sendLiveCommand`, `stopLive`, `getLiveRunSignals` (including `instrumentId`, `kind` and `order`), `listLiveRunDeliveries`, `listLiveRunInstruments`, `listLiveRunTrades`, `getLiveRunPaper`, `getLiveRunPaperEquity`, `getLiveRunPaperSummary`, `getLiveRunPaperInstruments`, `getLiveRunPaperPnl`, `getLivePaperRunsSummary`, `getLivePaperAccounts`, `getLivePaperCurvesAcrossRuns`, `getLiveAttachmentSignals`, `deleteLiveAttachmentSignals` |
 | `SignalChannelsApi` | Create and discover signal channels; publish notices; manage offers, codes and subscriptions; and inspect deliveries |
