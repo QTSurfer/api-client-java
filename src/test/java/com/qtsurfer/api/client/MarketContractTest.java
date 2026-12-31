@@ -10,6 +10,7 @@ import com.qtsurfer.api.client.model.PlanRequiredError;
 import com.qtsurfer.api.client.model.PoolListResponse;
 import com.qtsurfer.api.client.model.PrepareAccepted;
 import com.qtsurfer.api.client.model.ResponseError;
+import com.qtsurfer.api.client.model.InitialFunding;
 import com.qtsurfer.api.client.model.LivePaperConfig;
 import com.qtsurfer.api.client.model.PoolLinks;
 import com.qtsurfer.api.client.model.SweepAxis;
@@ -119,14 +120,14 @@ class MarketContractTest {
 
     @Test
     void paperConfigurationPreservesFundingAndFees() throws Exception {
-        var paper = new LivePaperConfig().initialFunding(1000.0).feeRate(0.002)
+        var paper = new LivePaperConfig().initialFunding(InitialFunding.of(1000)).feeRate(0.002)
                 .output(LivePaperConfig.OutputEnum.MIX);
         var json = mapper.readTree(mapper.writeValueAsString(paper));
         assertEquals(1000.0, json.get("initialFunding").asDouble());
         assertEquals(0.002, json.get("feeRate").asDouble());
         assertEquals("mix", json.get("output").asText());
         var roundTrip = mapper.treeToValue(json, LivePaperConfig.class);
-        assertEquals(1000.0, roundTrip.getInitialFunding());
+        assertEquals(1000.0, roundTrip.getInitialFunding().getAmount().doubleValue());
     }
 
     @Test

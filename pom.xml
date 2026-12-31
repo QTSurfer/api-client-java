@@ -6,7 +6,7 @@
 
     <groupId>com.qtsurfer</groupId>
     <artifactId>api-client-java</artifactId>
-    <version>0.35.0</version>
+    <version>0.36.0</version>
     <packaging>jar</packaging>
 
     <name>QTSurfer API Client</name>
@@ -49,7 +49,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <openapi.generator.version>7.24.0</openapi.generator.version>
-        <openapi.spec.url>https://raw.githubusercontent.com/QTSurfer/qtsurfer-api/ea0cb68f7b5b679971632fe579bbf7944ddb3d61/openapi.yaml</openapi.spec.url>
+        <openapi.spec.url>https://raw.githubusercontent.com/QTSurfer/qtsurfer-api/a621fd7e89098259fae199b1071fc33163f5156f/openapi.yaml</openapi.spec.url>
         <generated.sources.dir>${project.build.directory}/generated-sources/openapi</generated.sources.dir>
 
         <jackson.version>2.18.2</jackson.version>
@@ -130,6 +130,10 @@
                             <generateModelDocumentation>false</generateModelDocumentation>
                             <generateSupportingFiles>true</generateSupportingFiles>
                             <skipOverwrite>false</skipOverwrite>
+                            <schemaMappings>
+                                <schemaMapping>SweepBaseConfig_initialFunding=com.qtsurfer.api.client.model.InitialFunding</schemaMapping>
+                                <schemaMapping>LivePaperConfig_initialFunding=com.qtsurfer.api.client.model.InitialFunding</schemaMapping>
+                            </schemaMappings>
                             <configOptions>
                                 <dateLibrary>java8</dateLibrary>
                                 <openApiNullable>false</openApiNullable>
@@ -175,13 +179,10 @@
                 <configuration>
                     <!--
                         Checks everything javadoc can check except the presence of a comment.
-                        Note what this actually gates: these sources are generated, and their
-                        doc comments come from the spec descriptions, so a failure here is a
-                        defect in qtsurfer-api openapi.yaml, not something to fix in this repo.
+                        Include generated models and the hand-written types they reference.
                     -->
                     <doclint>all,-missing</doclint>
                     <failOnError>true</failOnError>
-                    <sourcepath>${generated.sources.dir}/src/main/java</sourcepath>
                 </configuration>
                 <executions>
                     <execution>

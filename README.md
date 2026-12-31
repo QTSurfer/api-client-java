@@ -132,7 +132,7 @@ pluggable token stores so callers don't reinvent that plumbing.
 | `ExchangeApi` | `listExchanges()`, `listInstruments(exchangeId)`, `listSegmentInstruments(exchangeId, segment)` |
 | `ExchangeBinaryDownloads` | `getTickersHour(...)`, `getKlinesHour(...)` — Lastra/Parquet streams (manual; see note below) |
 | `StrategyApi` | `compileStrategy(body)`, `validateStrategy(strategyId)`, `getStrategy(strategyId)`, `listStrategies(includeDeleted)`, `deleteStrategy(strategyId)`, `getStrategyCode(strategyId)` |
-| `BacktestingApi` | `prepareBacktest`, `getPrepareStatus`, `executeBacktest`, `cancelBacktest`, `getBacktestResult`, `executeSweep`, `validateSweep`, `getSweepResult`, `cancelSweep`, `getSweepSensitivity`, `getSweepRunEquityCurve`, `executeSweepGroup`, `getSweepGroupResult`, `cancelSweepGroup` |
+| `BacktestingApi` | `listBacktests`, `prepareBacktest`, `getPrepareStatus`, `executeBacktest`, `cancelBacktest`, `getBacktestResult`, `executeSweep`, `validateSweep`, `getSweepResult`, `cancelSweep`, `getSweepSensitivity`, `getSweepRunEquityCurve`, `executeSweepGroup`, `validateSweepGroup`, `getSweepGroupResult`, `cancelSweepGroup` |
 | `DatasetApi` | `listDatasets(includeDeleted, collectionId)`, `moveDataset`, collection CRUD, `createDataset`, `getDataset`, `deleteDataset`, `openDatasetUpload`, `finalizeDatasetUpload`, `getDatasetUpload`, `importDataset`, `getDatasetImport` |
 | `LiveExecutionApi` | `startLive` (including optional paper trading and plain stream), `attachLiveSource`, `detachLiveSource`, `getLive`, `getLiveRun`, `listLive`, `listPublicLive`, `updateLive`, `updateLiveParams`, `rotateLiveStream`, `revokeLiveStream`, `sendLiveCommand`, `stopLive`, `getLiveRunSignals` (including `instrumentId`, `kind` and `order`), `listLiveRunDeliveries`, `listLiveRunInstruments`, `listLiveRunTrades`, `getLiveRunPaper`, `getLiveRunPaperEquity`, `getLiveRunPaperSummary`, `getLiveRunPaperInstruments`, `getLiveRunPaperPnl`, `getLivePaperRunsSummary`, `getLivePaperAccounts`, `getLivePaperCurvesAcrossRuns`, `getLiveAttachmentSignals`, `deleteLiveAttachmentSignals` |
 | `SignalChannelsApi` | Create and discover signal channels; publish notices; manage offers, codes and subscriptions; and inspect deliveries |
@@ -180,6 +180,17 @@ the missing grant in a typed 403 error.
 `getStrategyCode(strategyId)`; that same endpoint's `202` (a check still pending) omits it. Following
 the link can still 404 — a strategy resolved only through a shared/marketplace reference carries no
 source of its own, and that reads the same as an id never registered.
+
+For a backtest or sweep, use `new SweepBaseConfig().initialFunding(InitialFunding.of(100))`
+for one amount or `InitialFunding.byCurrency(Map.of("SOL", 10, "WETH", 0.5))` for amounts per
+quote currency. The same factories work with `LivePaperConfig`, which returns either shape.
+Use `entryPct` for the percentage each entry locks. Requests still accept the deprecated
+`percentAmountToLock` field when sent alone.
+
+`listBacktests` pages retained execution history and returns each result's path.
+`validateSweepGroup` checks the dataset and offset workload without starting it. See
+the [sweep guide](https://www.qtsurfer.com/docs/developers/api/backtest_sweep) for
+composite rank and individual offset reads.
 
 `BacktestingApi.executeSweep(...)` accepts an optional `walkForward` (`WalkForwardRequest`) to run the sweep as walk-forward validation instead of a flat parameter sweep; `BacktestingApi.getSweepResult(...)` accepts an optional `ranking` query param (`plateau` default, or `raw`) controlling how its `ranked` view is ordered; `BacktestingApi.getSweepSensitivity(...)` returns marginal/heatmap aggregates over a sweep's stored rows.
 

@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-31
+
+### Added ✨
+
+- Add retained execution history, sweep-group dry runs and offset views, and composite rank.
+- Support scalar and currency-specific initial funding in execution and paper configurations.
+- Expose sweep-group currency and funding, paper lost positions and unfunded instruments.
+
+### Changed 🔄
+
+- Adopt OpenAPI 0.128.108. Use `InitialFunding.of(amount)` or
+  `InitialFunding.byCurrency(amounts)` with `initialFunding` setters. Read back the shape
+  with `getAmount()` or `getAmountsByCurrency()`.
+- Use `entryPct` for entry sizing. The old request field remains accepted by the API when used alone.
+- Pass an optional rank to sweep result reads and an optional offset to sweep-group result reads.
+
+
 ## [0.35.0] — 2026-12-22
 
 ### Added ✨
